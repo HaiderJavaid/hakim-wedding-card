@@ -9,3 +9,6 @@ outputs
 tmp
 work
 work-dev.log
+
+# Local Netlify folder
+.netlify
