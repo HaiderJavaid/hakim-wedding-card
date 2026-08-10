@@ -1,0 +1,5 @@
+# Latest session
+
+On 2026-08-11, the approved home hero 3D parallax composition, depth multipliers, reveal timing, and camera pull-out remain unchanged. The title is centered again and only the middle-left botanical is shifted slightly farther outside the frame. The bottom navigation now uses crisp inline SVG icons for RSVP, WhatsApp, and Map. Guest-facing labels were updated to “Scroll ke bawah”, “Map”, and “Open map”. Earlier envelope, botanical, content-panel, and couple-artwork work remains intact.
+
+`npm run typecheck` and `npm run build` passed. Browser QA passed at 430x852 CSS px for the centered hero title, middle-left greenery clearance, revised hero CTA, event map CTA, and fixed bottom navigation icons/labels. Earlier full-flow browser QA remains valid. `npm run lint` remains blocked because no ESLint 9 flat config exists. The actual cloud connection remains blocked by blank Supabase environment values and missing organiser Auth setup. Read `docs/HANDOFF.yaml` for exact next steps.

@@ -1,0 +1,11 @@
+node_modules
+.next
+.env*.local
+.DS_Store
+*.tsbuildinfo
+.playwright-cli
+output
+outputs
+tmp
+work
+work-dev.log

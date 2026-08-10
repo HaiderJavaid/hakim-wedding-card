@@ -1,0 +1,31 @@
+"use client";
+
+import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
+import { createBrowserSupabaseClient } from "@/lib/supabase-browser";
+
+type Rsvp = { id: string; guest_name: string; phone: string; attendance: "hadir" | "tidak_hadir"; pax: number; message: string; created_at: string };
+const cleanPhone = (phone: string) => phone.replace(/\D/g, "").replace(/^0/, "60");
+
+export function AdminDashboard() {
+  const supabase = useMemo(() => createBrowserSupabaseClient(), []);
+  const [ready, setReady] = useState(false); const [signedIn, setSignedIn] = useState(false);
+  const [email, setEmail] = useState(""); const [password, setPassword] = useState(""); const [notice, setNotice] = useState("");
+  const [rsvps, setRsvps] = useState<Rsvp[]>([]); const [query, setQuery] = useState(""); const [filter, setFilter] = useState("semua");
+  const [live, setLive] = useState(false);
+  const load = useCallback(async () => { if (!supabase) return; const { data, error } = await supabase.from("rsvps").select("*").order("created_at", { ascending: false }); if (error) setNotice(error.message); else { setRsvps((data || []) as Rsvp[]); setNotice(""); } }, [supabase]);
+  useEffect(() => { let active = true; supabase?.auth.getSession().then(({ data }) => { if (!active) return; setSignedIn(Boolean(data.session)); setReady(true); if (data.session) void load(); }); return () => { active = false; }; }, [load, supabase]);
+  useEffect(() => {
+    if (!supabase || !signedIn) { setLive(false); return; }
+    const channel = supabase.channel("rsvp-dashboard-live").on("postgres_changes", { event: "*", schema: "public", table: "rsvps" }, () => { void load(); }).subscribe((status) => { setLive(status === "SUBSCRIBED"); });
+    return () => { void supabase.removeChannel(channel); };
+  }, [load, signedIn, supabase]);
+  const login = async (event: FormEvent) => { event.preventDefault(); if (!supabase) return; setNotice("Memasuki akaun..."); const { error } = await supabase.auth.signInWithPassword({ email, password }); if (error) setNotice(error.message); else { setSignedIn(true); setNotice(""); load(); } };
+  const logout = async () => { await supabase?.auth.signOut(); setLive(false); setSignedIn(false); setRsvps([]); };
+  const filtered = rsvps.filter((item) => (filter === "semua" || item.attendance === filter) && `${item.guest_name} ${item.phone}`.toLowerCase().includes(query.toLowerCase()));
+  const hadir = rsvps.filter((item) => item.attendance === "hadir"); const totalPax = hadir.reduce((sum, item) => sum + item.pax, 0);
+  const download = () => { const lines = [["Nama","Telefon","Status","Pax","Ucapan","Masa"], ...rsvps.map((item) => [item.guest_name,item.phone,item.attendance === "hadir" ? "Hadir" : "Tidak hadir",String(item.pax),item.message || "",new Date(item.created_at).toLocaleString("ms-MY")])].map((row) => row.map((cell) => `"${cell.replaceAll('"','""')}"`).join(",")).join("\n"); const url = URL.createObjectURL(new Blob(["\ufeff" + lines], { type: "text/csv;charset=utf-8" })); const anchor = document.createElement("a"); anchor.href = url; anchor.download = "rsvp-hakim-farhana.csv"; anchor.click(); URL.revokeObjectURL(url); };
+  if (!supabase) return <main className="admin-shell"><section className="admin-card config"><p className="admin-kicker">SETUP DIPERLUKAN</p><h1>RSVP Admin</h1><p>Tambah `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_ANON_KEY` dalam Vercel atau `.env.local`, kemudian jalankan skrip `db/schema.sql` di Supabase.</p></section></main>;
+  if (!ready) return <main className="admin-shell"><p>Memuatkan...</p></main>;
+  if (!signedIn) return <main className="admin-shell"><form className="admin-card login" onSubmit={login}><p className="admin-kicker">PENGURUS MAJLIS</p><h1>RSVP Admin</h1><p>Log masuk untuk melihat kehadiran tetamu.</p><label>Email<input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} /></label><label>Kata laluan<input type="password" required value={password} onChange={(e) => setPassword(e.target.value)} /></label>{notice && <p className="admin-notice">{notice}</p>}<button type="submit">Log masuk</button></form></main>;
+  return <main className="admin-shell dashboard"><header className="admin-header"><div><p className="admin-kicker">PENGURUS MAJLIS</p><h1>Nik Abdul Hakim <span>&amp;</span> Mas Farhana</h1><p className={`admin-live ${live ? "is-live" : ""}`} aria-live="polite"><i aria-hidden="true" />{live ? "Kemas kini langsung aktif" : "Menyambung kemas kini langsung..."}</p></div><button className="logout" onClick={logout}>Log keluar</button></header><section className="stats"><article><span>JUMLAH RSVP</span><strong>{rsvps.length}</strong></article><article><span>AKAN HADIR</span><strong>{hadir.length}</strong></article><article><span>ANGGARAN PAX</span><strong>{totalPax}</strong></article></section><section className="guest-list"><div className="list-head"><div><h2>Senarai tetamu</h2><p>Kemas kini secara langsung daripada borang RSVP.</p></div><button onClick={download}>Muat turun CSV</button></div><div className="tools"><input placeholder="Cari nama atau telefon..." value={query} onChange={(e) => setQuery(e.target.value)} /><select value={filter} onChange={(e) => setFilter(e.target.value)}><option value="semua">Semua status</option><option value="hadir">Hadir</option><option value="tidak_hadir">Tidak hadir</option></select></div><div className="table-wrap"><table><thead><tr><th>Tetamu</th><th>Status</th><th>Pax</th><th>Ucapan</th><th>WhatsApp</th></tr></thead><tbody>{filtered.map((item) => <tr key={item.id}><td><strong>{item.guest_name}</strong><small>{item.phone}</small></td><td><span className={`status ${item.attendance}`}>{item.attendance === "hadir" ? "Hadir" : "Tidak hadir"}</span></td><td>{item.pax}</td><td>{item.message || "—"}</td><td><a className="wa" target="_blank" rel="noreferrer" href={`https://wa.me/${cleanPhone(item.phone)}?text=${encodeURIComponent(`Assalamualaikum ${item.guest_name}, terima kasih atas RSVP anda untuk majlis Walimatulurus Nik Abdul Hakim dan Mas Farhana.`)}`}>WhatsApp ↗</a></td></tr>)}{filtered.length === 0 && <tr><td colSpan={5} className="empty">Tiada RSVP ditemui.</td></tr>}</tbody></table></div></section></main>;
+}

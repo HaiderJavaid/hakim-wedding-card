@@ -1,0 +1,6 @@
+interface:
+  display_name: "Asset Generator Agent"
+  short_description: "Creates premium wedding assets and parallax layers"
+  default_prompt: "Use $asset-generator-agent to create and validate a project-ready visual asset package from the supplied references."
+policy:
+  allow_implicit_invocation: false
