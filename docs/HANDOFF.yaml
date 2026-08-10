@@ -1,13 +1,13 @@
 project: Walimatulurus Hakim & Farhana
 path: /Users/kinghaider/Documents/Hakim Wedding/i-want-to-create-a-digital
 date: 2026-08-11
-current_stage: RSVP page and live-dashboard code complete; cloud Supabase credentials and database migration pending
+current_stage: frontend deployed to Netlify; cloud Supabase credentials and database migration pending
 handoff_confidence: high
 git_status:
   branch: main
   commits: none detected
-  remote: unknown
-  working_tree: project directory is untracked in its parent repository; parent .DS_Store is unrelated
+  remote: origin https://github.com/HaiderJavaid/hakim-wedding-card.git
+  working_tree: clean; parent .DS_Store is unrelated
 done:
   - Next.js mobile-first invitation and cinematic opening
   - Generated botanical hero asset at public/images/garden-hero.png
@@ -27,12 +27,14 @@ done:
   - Envelope botanicals are opacity-gated until after the 1.45s envelope entrance, then stagger in at 1.58s/1.82s/2.06s/2.3s
   - Approved full hero 3D parallax geometry/camera pull-out retained; title re-centered and only middle-left greenery nudged outward
   - Bottom navigation now uses inline SVG RSVP, WhatsApp, and Map icons; labels updated to Scroll ke bawah, Map, and Open map
+  - Frontend committed to GitHub main and deployed to https://hakimas.netlify.app; Supabase remains intentionally unconfigured
 verification:
   - npm run typecheck: pass (2026-08-11)
   - npm run build: pass (2026-08-11)
   - npm run lint: blocked; ESLint 9 config file is not present
   - Product Design QA: passed; design-qa.md and output/playwright/rsvp-visual-comparison.png
   - Browser QA: 430x852 CSS px across centered hero title/middle-left greenery clearance and fixed bottom-nav icons/labels; earlier full-flow QA remains valid
+  - Live release QA: https://hakimas.netlify.app and /opengraph-image return 200; canonical, Open Graph, and Twitter metadata expose the Netlify URL; live phone flow reaches hero and nav with 0 console errors (one harmless CSS preload warning)
   - POST /api/rsvp without Supabase env vars returns expected 503 setup response
 current_diff_scope:
   - app/rsvp/page.tsx
@@ -53,10 +55,10 @@ current_diff_scope:
 risks:
   - .env.local has blank Supabase URL, anon key, and service-role key, so live RSVP writes and the dashboard cannot connect yet
   - An organiser Supabase Auth user and matching public.admin_users row are still required
-  - No Git remote or deployment configuration was detected; production URL is not confirmed
+  - Supabase environment values are intentionally blank until the backend integration step
 next_steps:
   - Add Supabase credentials to .env.local and production environment variables
   - Run db/schema.sql in the target Supabase SQL Editor
   - Create the organiser Auth email/password account and insert the exact email into public.admin_users
-  - Submit a real RSVP, confirm the /admin live indicator, then deploy after user approval
+  - Submit a real RSVP, confirm the /admin live indicator, then redeploy after user approval
 owner_model_tier: medium implementation / medium review
