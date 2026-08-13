@@ -327,7 +327,8 @@ body{background:#eeeeec}
 .event-details .details-grid{display:block;text-align:center}
 .event-details .details-grid>div{padding:22px 6px}
 .event-details .details-grid>div+div{border-left:0;border-top:1px solid rgba(188,151,82,.34)}
-.event-details .details-grid strong{white-space:nowrap;font-size:16px}
+.event-details .details-grid strong{font-size:16px;overflow-wrap:anywhere}
+.event-details .details-grid>div:first-child strong{white-space:nowrap}
 .names-card{justify-content:flex-start;padding:66px 24px 0}
 .names-card .ornament,.names-card h3,.names-card p{z-index:3}
 .couple-portrait{position:absolute;z-index:2;bottom:0;left:0;width:100%;display:flex;justify-content:center;pointer-events:none}
