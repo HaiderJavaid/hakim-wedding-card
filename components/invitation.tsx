@@ -136,6 +136,7 @@ export function Invitation() {
   }, [reduced, scene]);
   useEffect(() => {
     if (scene !== "hero" || reduced || !root.current || !heroArt.current) return;
+    if (window.matchMedia("(max-width: 699px)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
     let context: gsap.Context | undefined;
     const timer = window.setTimeout(() => {
