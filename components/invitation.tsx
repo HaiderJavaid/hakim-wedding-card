@@ -54,7 +54,6 @@ export function Invitation() {
   const [scene, setScene] = useState<"preload" | "bismillah" | "envelope" | "opening" | "hero">(reduced ? "hero" : "preload");
   const [showBar, setShowBar] = useState(false);
   const [isLeaving, setIsLeaving] = useState(false);
-  const [heroScrollFxReady, setHeroScrollFxReady] = useState(false);
   const root = useRef<HTMLElement>(null);
   const heroArt = useRef<HTMLDivElement>(null);
   const touchStartY = useRef<number | null>(null);
@@ -136,20 +135,21 @@ export function Invitation() {
     };
   }, [reduced, scene]);
   useEffect(() => {
-    if (scene !== "hero" || reduced) return;
-    setHeroScrollFxReady(false);
-    const timer = window.setTimeout(() => setHeroScrollFxReady(true), 3400);
-    return () => window.clearTimeout(timer);
-  }, [scene, reduced]);
-  useEffect(() => {
-    if (!heroScrollFxReady || scene !== "hero" || reduced || !root.current || !heroArt.current) return;
+    if (scene !== "hero" || reduced || !root.current || !heroArt.current) return;
     gsap.registerPlugin(ScrollTrigger);
-    const context = gsap.context(() => {
-      const layers = gsap.utils.toArray<HTMLElement>("[data-parallax]", heroArt.current);
-      layers.forEach((layer) => gsap.to(layer, { yPercent: Number(layer.dataset.parallax || 0) * -22, scale: 1 + Number(layer.dataset.parallax || 0) * .08, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: .5 } }));
-    }, root);
-    return () => context.revert();
-  }, [heroScrollFxReady, scene, reduced]);
+    let context: gsap.Context | undefined;
+    const timer = window.setTimeout(() => {
+      if (!root.current || !heroArt.current) return;
+      context = gsap.context(() => {
+        const layers = gsap.utils.toArray<HTMLElement>("[data-parallax]", heroArt.current);
+        layers.forEach((layer) => gsap.to(layer, { yPercent: Number(layer.dataset.parallax || 0) * -22, scale: 1 + Number(layer.dataset.parallax || 0) * .08, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom bottom", scrub: .5 } }));
+      }, root);
+    }, 3600);
+    return () => {
+      window.clearTimeout(timer);
+      context?.revert();
+    };
+  }, [scene, reduced]);
   const openEnvelope = () => { if (scene !== "envelope") return; setScene("opening"); window.setTimeout(() => setScene("hero"), 2600); };
   const goTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   const leaveForRsvp = (event: MouseEvent<HTMLAnchorElement>) => {
