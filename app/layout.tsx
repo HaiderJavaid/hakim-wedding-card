@@ -26,5 +26,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ms"><body>{children}</body></html>;
+  return <html lang="ms"><head><meta property="og:image:alt" content="Jemputan Walimatulurus Hakim dan Hana" /></head><body>{children}</body></html>;
 }
