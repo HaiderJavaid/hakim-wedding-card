@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { doc, serverTimestamp, setDoc } from "firebase/firestore";
 import { AnimatePresence, motion, type Variants, useReducedMotion } from "framer-motion";
 import { FormEvent, useEffect, useState } from "react";
+import { db } from "@/lib/firebase";
 import styles from "./rsvp-page.module.css";
 
 type Step = 1 | 2 | 3;
@@ -11,6 +13,7 @@ type SubmitState = "idle" | "sending" | "done";
 
 const initial: FormData = { name: "", pax: 1, phone: "", message: "" };
 const phonePattern = /^[0-9+()\-\s]{8,22}$/;
+const normalisePhone = (phone: string) => phone.replace(/\D/g, "").replace(/^0/, "60");
 
 export function RsvpPage() {
   const reducedMotion = useReducedMotion();
@@ -63,16 +66,20 @@ export function RsvpPage() {
     setError("");
     setState("sending");
     try {
-      const response = await fetch("/api/rsvp", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, name: form.name.trim(), phone: form.phone.trim(), attendance: "hadir" }),
+      const phone = normalisePhone(form.phone);
+      if (phone.length < 8 || phone.length > 15) throw new Error("Sila masukkan nombor telefon yang sah.");
+      await setDoc(doc(db, "rsvps", phone), {
+        guest_name: form.name.trim(),
+        phone,
+        attendance: "hadir",
+        pax: form.pax,
+        message: form.message.trim(),
+        created_at: serverTimestamp(),
       });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Maaf, RSVP tidak dapat dihantar.");
       setState("done");
     } catch (submissionError) {
-      setError(submissionError instanceof Error ? submissionError.message : "Maaf, sesuatu tidak kena.");
+      const message = submissionError instanceof Error ? submissionError.message : "";
+      setError(message.includes("permission") ? "Nombor ini telah menghantar RSVP, atau borang belum boleh menerima RSVP lagi." : message || "Maaf, sesuatu tidak kena.");
       setState("idle");
     }
   };

@@ -1,5 +1,5 @@
 export const WEDDING = {
-  groom: "Nik Abdul Hakim Bin Nik Mohamed",
+  groom: "Nik Abdul Hakim Bin Nik Abdul Rashid",
   bride: "Mas Farhana Binti Mohd Azali",
   hosts: "Hj. Mohd Azali Bin Setapa & Hjh. Che Gayah Bt Abd Latiff",
   date: new Date("2026-09-26T11:00:00+08:00"),
@@ -9,6 +9,6 @@ export const WEDDING = {
 };
 
 export const organiserWhatsapp = process.env.NEXT_PUBLIC_ORGANISER_WHATSAPP || "60123456789";
-export const whatsappUrl = `https://wa.me/${organiserWhatsapp}?text=${encodeURIComponent("Assalamualaikum, saya ingin bertanya tentang majlis Walimatulurus Nik Abdul Hakim dan Mas Farhana.")}`;
+export const whatsappUrl = `https://wa.me/${organiserWhatsapp}?text=${encodeURIComponent("Assalamualaikum, saya ingin bertanya tentang majlis Walimatulurus Hakim dan Hana.")}`;
 
 export type Attendance = "hadir" | "tidak_hadir";

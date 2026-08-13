@@ -322,3 +322,17 @@ body{background:#eeeeec}
   stroke-linejoin:round;
 }
 .bottom-bar .nav-label{line-height:1}
+
+/* Section-specific viewport treatment: compact event details, expansive portrait card. */
+.event-details .details-grid{display:block;text-align:center}
+.event-details .details-grid>div{padding:22px 6px}
+.event-details .details-grid>div+div{border-left:0;border-top:1px solid rgba(188,151,82,.34)}
+.event-details .details-grid strong{white-space:nowrap;font-size:16px}
+.names-card{justify-content:flex-start;padding:66px 24px 0}
+.names-card .ornament,.names-card h3,.names-card p{z-index:3}
+.couple-portrait{position:absolute;z-index:2;bottom:0;left:0;width:100%;display:flex;justify-content:center;pointer-events:none}
+.couple-illustration{width:min(108vw,450px);max-width:none;height:auto;margin:0;filter:drop-shadow(0 14px 16px rgba(73,56,25,.12))}
+@media(min-width:700px){
+  .names-card{padding-top:72px}
+  .couple-illustration{width:450px}
+}

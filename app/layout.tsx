@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hakimas.netlify.app";
-const title = "Walimatulurus | Nik Abdul Hakim & Mas Farhana";
-const description = "Jemputan majlis perkahwinan Nik Abdul Hakim Bin Nik Mohamed dan Mas Farhana Binti Mohd Azali pada 26 September 2026.";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hakimhana.netlify.app";
+const title = "Walimatulurus | Hakim & Hana";
+const description = "Jemputan majlis perkahwinan Nik Abdul Hakim Bin Nik Abdul Rashid dan Mas Farhana Binti Mohd Azali pada 26 September 2026.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -15,13 +15,13 @@ export const metadata: Metadata = {
     description,
     url: siteUrl,
     type: "website",
-    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, type: "image/png", alt: "Jemputan Walimatulurus Nik Abdul Hakim dan Mas Farhana" }],
+    images: [{ url: `${siteUrl}/opengraph-image`, width: 1200, height: 630, type: "image/png", alt: "Jemputan Walimatulurus Hakim dan Hana" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: [{ url: `${siteUrl}/opengraph-image`, alt: "Jemputan Walimatulurus Nik Abdul Hakim dan Mas Farhana" }],
+    images: [{ url: `${siteUrl}/opengraph-image`, alt: "Jemputan Walimatulurus Hakim dan Hana" }],
   },
 };
 

@@ -1,0 +1,30 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email == 'hakim@hakim-wedding-rsvp.firebaseapp.com';
+    }
+
+    match /rsvps/{phone} {
+      // A phone number can be submitted once. Public guests can create only a
+      // validated RSVP; reading and all changes remain with the signed-in admin.
+      allow create: if !exists(/databases/$(database)/documents/rsvps/$(phone))
+        && request.resource.data.keys().hasOnly(['guest_name', 'phone', 'attendance', 'pax', 'message', 'created_at'])
+        && request.resource.data.guest_name is string
+        && request.resource.data.guest_name.size() >= 2
+        && request.resource.data.guest_name.size() <= 120
+        && request.resource.data.phone == phone
+        && request.resource.data.phone.matches('^[0-9]{8,15}$')
+        && request.resource.data.attendance == 'hadir'
+        && request.resource.data.pax is int
+        && request.resource.data.pax >= 1
+        && request.resource.data.pax <= 10
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 500
+        && request.resource.data.created_at == request.time;
+      allow read, update, delete: if isAdmin();
+    }
+  }
+}
