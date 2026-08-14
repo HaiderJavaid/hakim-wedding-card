@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { SiteMusic } from "@/components/site-music";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hanahakim.netlify.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hakimhana.netlify.app";
 const title = "Walimatulurus | Hakim & Hana";
 const description = "Jemputan majlis perkahwinan Nik Abdul Hakim Bin Nik Abdul Rashid dan Mas Farhana Binti Mohd Azali pada 26 September 2026.";
 

@@ -470,8 +470,19 @@ body{background:#eeeeec}
 .realistic-envelope-screen.is-opening .envelope-seal-image{transform:translate(-50%,-44%) scale(.98)!important}
 .realistic-envelope-screen.is-opening .envelope-open-image{transform:translateY(-72%)!important}
 
+/* Keep the seal interaction clean on touch screens; the envelope itself remains selectable only by tapping. */
+.seal-hit-area{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+@media(max-width:699px){.seal-hit-area:focus,.seal-hit-area:focus-visible{outline:none;box-shadow:none}}
+.seal-hit-area img{-webkit-user-drag:none}
+
 /* Section ornaments fade in through Framer Motion after the panel content. */
 .content-panel .section-sprigs .section-ornament{z-index:0!important;opacity:0;animation:none!important;transition:none!important}
 .envelope-seal-image{top:68%}
 .realistic-envelope-screen.is-opening .real-envelope,.realistic-envelope-screen.is-opening .seal-hit-area{transform:translate3d(-50%,-50%,0) scale(1)!important}
 .realistic-envelope-screen.is-opening .envelope-open-image{transform:translateY(-72%)!important}
+
+/* On mobile Framer Motion already owns the hero pull and stagger. Keeping the CSS pass off
+   prevents the botanical compositor layers from being rebuilt midway through the title reveal. */
+@media(max-width:699px){
+  .hero-art,.hero-botanical{animation:none}
+}
