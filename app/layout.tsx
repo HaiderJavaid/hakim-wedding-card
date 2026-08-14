@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { SiteMusic } from "@/components/site-music";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hakimhana.netlify.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://hanahakim.netlify.app";
 const title = "Walimatulurus | Hakim & Hana";
 const description = "Jemputan majlis perkahwinan Nik Abdul Hakim Bin Nik Abdul Rashid dan Mas Farhana Binti Mohd Azali pada 26 September 2026.";
 
@@ -26,5 +27,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="ms"><head><meta property="og:image:alt" content="Jemputan Walimatulurus Hakim dan Hana" /></head><body>{children}</body></html>;
+  return <html lang="ms"><head><meta property="og:image:alt" content="Jemputan Walimatulurus Hakim dan Hana" /></head><body><SiteMusic />{children}</body></html>;
 }
