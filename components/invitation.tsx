@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion, useInView, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type MouseEvent, useEffect, useRef, useState } from "react";
@@ -27,25 +27,17 @@ const contactCallUrl = (phone: string) => `tel:+${normalizePhone(phone)}`;
 const contactWhatsappUrl = (phone: string) => `https://wa.me/${normalizePhone(phone)}?text=${encodeURIComponent(whatsappMessage)}`;
 const wazeUrl = `https://www.waze.com/ul?q=${encodeURIComponent(`${WEDDING.venue}, ${WEDDING.address}`)}&navigate=yes`;
 
-function SectionSprigs({ variant = "a", extra, ornamentDelay = .56 }: { variant?: "a" | "b" | "c"; extra?: "mid-left" | "front-right"; ornamentDelay?: number }) {
-  const assets = variant === "a" ? ["botanical-rear-left.png", "botanical-front-right.png"] : variant === "b" ? ["botanical-mid-right.png", "botanical-front-left.png"] : ["botanical-rear-right.png", "botanical-mid-left.png"];
+function SectionSprigs({ variant = "a", extra }: { variant?: "a" | "b" | "c"; extra?: "mid-left" | "front-right" }) {
+  const firstAsset = variant === "b" ? "botanical-rear-right.png" : "botanical-rear-left.png";
+  const secondAsset = variant === "b" ? "botanical-rear-left.png" : "botanical-rear-right.png";
+  const extraAsset = extra ?? (variant === "c" ? "mid-left" : undefined);
   const firstX = variant === "b" ? 50 : -50;
-  const secondX = variant === "c" ? -50 : 50;
-  const reduced = useReducedMotion();
-  const ornamentRef = useRef<HTMLImageElement>(null);
-  const ornamentInView = useInView(ornamentRef, { once: false, amount: .65 });
-  const [lastElementDelay, setLastElementDelay] = useState(ornamentDelay);
-  useEffect(() => {
-    const sprigs = ornamentRef.current?.parentElement;
-    const panel = sprigs?.closest(".content-panel");
-    if (!sprigs || !panel) return;
-    const contentChildren = Array.from(panel.children).filter((child) => child !== sprigs);
-    setLastElementDelay(.08 + Math.max(0, contentChildren.length - 1) * .16);
-  }, [ornamentDelay]);
+  const secondX = variant === "b" ? -50 : 50;
   return <div className={`section-sprigs sprigs-${variant}`} aria-hidden="true">
-    <motion.img src={`/images/invitation/cinematic-opening/${assets[0]}`} alt="" initial={{ x: firstX, rotate: -7 }} whileInView={{ x: 0, rotate: 0 }} viewport={{ once: false, amount: .2 }} transition={{ duration: .9, delay: .2, ease: "easeOut" }}/>
-    <motion.img src={`/images/invitation/cinematic-opening/${assets[1]}`} alt="" initial={{ x: secondX, rotate: 7 }} whileInView={{ x: 0, rotate: 0 }} viewport={{ once: false, amount: .2 }} transition={{ duration: .9, delay: .34, ease: "easeOut" }}/>
-    <motion.img ref={ornamentRef} className="section-ornament" src="/images/invitation/cinematic-opening/garden-vignette.png" alt="" initial={{ opacity: 0 }} animate={{ opacity: ornamentInView ? .76 : 0 }} transition={{ duration: reduced ? 0 : 1, delay: reduced || !ornamentInView ? 0 : lastElementDelay, ease: [0.22, 1, 0.36, 1] }}/>
+    <motion.div className="section-frame" initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: false, amount: .01 }} transition={{ duration: .7, ease: "easeOut" }}/>
+    <motion.img src={`/images/invitation/cinematic-opening/${firstAsset}`} alt="" initial={{ x: firstX, rotate: -7 }} whileInView={{ x: 0, rotate: 0 }} viewport={{ once: false, amount: .01 }} transition={{ duration: .9, delay: .42, ease: "easeOut" }}/>
+    <motion.img src={`/images/invitation/cinematic-opening/${secondAsset}`} alt="" initial={{ x: secondX, rotate: 7 }} whileInView={{ x: 0, rotate: 0 }} viewport={{ once: false, amount: .01 }} transition={{ duration: .9, delay: .66, ease: "easeOut" }}/>
+    {extraAsset && <motion.img className={`sprig-extra extra-${extraAsset}`} src={`/images/invitation/cinematic-opening/botanical-${extraAsset}.png`} alt="" initial={{ x: extraAsset === "mid-left" ? -58 : 58, rotate: extraAsset === "mid-left" ? -8 : 8 }} whileInView={{ x: 0, rotate: 0 }} viewport={{ once: false, amount: .01 }} transition={{ duration: .95, delay: .9, ease: "easeOut" }}/>}
   </div>;
 }
 

@@ -486,3 +486,50 @@ body{background:#eeeeec}
 @media(max-width:699px){
   .hero-art,.hero-botanical{animation:none}
 }
+
+/* Only the requested controls and minimal line frames sit over the approved gold/floral design. */
+.music-toggle{position:fixed;z-index:40;top:14px;right:max(14px,calc((100vw - 430px)/2 + 14px));display:grid;width:30px;height:30px;place-items:center;border:1px solid rgba(173,135,61,.38);border-radius:50%;background:rgba(255,253,247,.86);box-shadow:0 3px 10px rgba(73,56,25,.1);color:#8b6d2f;padding:0;-webkit-tap-highlight-color:transparent}
+.music-toggle svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.music-toggle:focus-visible{outline:2px solid rgba(173,135,61,.68);outline-offset:2px}
+
+.section-frame{position:absolute;z-index:1;inset:18px;border:1px solid rgba(188,151,82,.46);pointer-events:none}
+.opening-stage:has(.bismillah-screen):before{display:block;inset:18px;border:1px solid rgba(188,151,82,.46);background:none;opacity:0;animation:minimal-frame-in .7s ease .16s forwards}
+@keyframes minimal-frame-in{from{opacity:0}to{opacity:1}}
+
+/* Restore the earlier green-and-white floral system; remove all gold ornament overlays. */
+.envelope-deco:before,.section-ornament{display:none!important}
+.hero-art{background:#fffefa}
+.hero-garden{opacity:.09!important}
+.hero-vignette{mix-blend-mode:multiply!important;opacity:.1!important}
+.hero-wash{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,253,248,.2) 45%,rgba(217,197,155,.18))}
+.rear-left{width:82%;left:-10%;top:-5%;opacity:.72}.rear-right{width:82%;right:-13%;top:-2%;opacity:.72}.mid-left{width:75%;left:-10%;bottom:8%;opacity:.9}.mid-right{width:75%;right:-11%;bottom:10%;opacity:.9}.front-left{width:73%;left:-10%;bottom:-11%;z-index:4}.front-right{width:74%;right:-11%;bottom:-10%;z-index:4}
+.deco-leaf{opacity:.96;filter:drop-shadow(0 10px 13px rgba(72,57,22,.13));mix-blend-mode:normal}
+.deco-one{left:-2%;top:18%;width:50vw;max-width:220px}.deco-two{right:-3%;top:24%;width:48vw;max-width:220px}.deco-three{left:-7%;top:38%;width:31vw;max-width:138px}.deco-four{right:-8%;bottom:7%;width:50vw;max-width:220px}
+.content-panel .section-sprigs{z-index:1!important;overflow:visible!important}
+.content-panel .section-sprigs img:not(.section-ornament){width:34vw;max-width:145px;opacity:.88!important;filter:drop-shadow(0 10px 13px rgba(72,57,22,.12))}
+.section-sprigs img:nth-of-type(1){left:-4%;top:2%}.section-sprigs img:nth-of-type(2){right:-4%;bottom:6%;animation-delay:.55s}
+.sprigs-b img:nth-of-type(1){left:auto;right:-4%;top:2%;bottom:auto}.sprigs-b img:nth-of-type(2){left:-4%;right:auto;top:auto;bottom:6%}
+.sprigs-c img:nth-of-type(1){left:-4%;top:auto;bottom:8%}.sprigs-c img:nth-of-type(2){right:-4%;top:2%;bottom:auto}
+.sprig-extra{display:block!important;position:absolute;width:31vw!important;max-width:132px!important;opacity:.86!important}.extra-mid-left{left:-5%;bottom:8%;top:auto}.extra-front-right{right:-5%;top:9%;bottom:auto}
+
+/* Hybrid envelope: retain the existing opening top and HH seal above a plain CSS envelope base. */
+.real-envelope{aspect-ratio:1.58/1!important;overflow:visible}
+.real-envelope:before,.real-envelope:after{content:"";position:absolute;left:0;right:0;bottom:0;border-radius:5px;pointer-events:none}
+.real-envelope:before{top:43%;z-index:1;background:linear-gradient(145deg,#fffaf0,#eadfc8 58%,#d9c69e);box-shadow:inset 0 0 0 1px rgba(157,123,55,.18),inset 0 14px 24px rgba(255,255,255,.55)}
+.real-envelope:after{top:43%;z-index:2;clip-path:polygon(0 100%,50% 34%,100% 100%);background:linear-gradient(180deg,#fbf0d9,#dcc69c);box-shadow:inset 0 -1px rgba(118,82,22,.2)}
+.envelope-body-image{display:none!important}
+.envelope-closed-image,.envelope-open-image{display:block!important;z-index:4!important;clip-path:inset(0 0 43% 0);object-fit:contain!important}
+.realistic-envelope-screen.is-opening .envelope-open-image{transform:translateY(-45%)!important}
+
+/* Keep the opening frame through the envelope scene, then fade it with the opening transition. */
+.opening-stage:has(.realistic-envelope-screen):before{display:block;inset:18px;border:1px solid rgba(188,151,82,.46);background:none;opacity:1;animation:none}
+.opening-stage:has(.realistic-envelope-screen.is-opening):before{animation:minimal-frame-out .28s ease 2.12s forwards}
+@keyframes minimal-frame-out{to{opacity:0}}
+
+/* Envelope only: the plain base reaches the flap's top edge; seal > flap > base. */
+.real-envelope:before,.real-envelope:after{top:0;z-index:1}
+.envelope-closed-image,.envelope-open-image{z-index:2!important}
+.seal-hit-area{z-index:3!important}
+
+/* The map action keeps its label visible on the paper background. */
+.event-details .map-trigger{color:#8b6d2f!important;background:transparent!important;border:1px solid #95702c}
