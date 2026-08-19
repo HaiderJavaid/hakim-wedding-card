@@ -20,7 +20,7 @@ service cloud.firestore {
         && request.resource.data.attendance == 'hadir'
         && request.resource.data.pax is int
         && request.resource.data.pax >= 1
-        && request.resource.data.pax <= 10
+        && request.resource.data.pax <= 5
         && request.resource.data.message is string
         && request.resource.data.message.size() <= 500
         && request.resource.data.created_at == request.time;

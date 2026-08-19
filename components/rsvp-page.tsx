@@ -139,7 +139,7 @@ export function RsvpPage() {
               </motion.label>
               <motion.label className={styles.field} htmlFor="rsvp-pax" variants={itemVariants}>Untuk berapa orang?
                 <select id="rsvp-pax" value={form.pax} onChange={(event) => update("pax", Number(event.target.value))} aria-describedby={error ? "rsvp-error" : undefined}>
-                  {Array.from({ length: 10 }, (_, index) => index + 1).map((pax) => <option key={pax} value={pax}>{pax} orang</option>)}
+                  {Array.from({ length: 5 }, (_, index) => index + 1).map((pax) => <option key={pax} value={pax}>{pax} orang</option>)}
                 </select>
               </motion.label>
             </motion.section>}
